@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AquaFix Plumbing - Fast, Reliable, Local</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--blue:#1a4fa0;--blue-dark:#0f2d5c;--accent:#f5a623;--light:#f4f8ff;--muted:#6b7a8d;--white:#ffffff;--text:#1c2532}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text)}
+    nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 60px;height:70px;background:var(--blue-dark)}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:#fff;letter-spacing:2px}
+    .nav-logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:32px;list-style:none}
+    .nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta{background:var(--accent);color:var(--blue-dark);padding:10px 24px;font-weight:600;font-size:.85rem;text-decoration:none;transition:background .2s}
+    .nav-cta:hover{background:#e09510}
+    .hero{min-height:100vh;background:linear-gradient(135deg,var(--blue-dark) 55%,var(--blue) 100%);display:flex;align-items:center;padding:70px 60px 0;position:relative;overflow:hidden}
+    .hero::after{content:'';position:absolute;right:0;top:0;width:45%;height:100%;background:url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=900&q=80') center/cover no-repeat;opacity:.18}
+    .hero-content{max-width:600px;position:relative;z-index:2}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.4);color:var(--accent);padding:8px 16px;font-size:.78rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+    .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,7vw,6rem);color:#fff;line-height:1;margin-bottom:24px;letter-spacing:2px}
+    .hero h1 span{color:var(--accent)}
+    .hero p{color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.7;max-width:500px;margin-bottom:40px}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+    .btn-accent{display:inline-block;padding:16px 36px;background:var(--accent);color:var(--blue-dark);text-decoration:none;font-weight:600;font-size:.9rem;transition:transform .2s,background .2s}
+    .btn-accent:hover{background:#e09510;transform:translateY(-2px)}
+    .btn-white{display:inline-block;padding:16px 36px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);text-decoration:none;font-weight:500;font-size:.9rem;transition:border-color .2s,background .2s}
+    .btn-white:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+    .hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--accent);display:block;line-height:1}
+    .stat-label{color:rgba(255,255,255,.55);font-size:.8rem;margin-top:4px}
+    .trust-bar{background:var(--accent);padding:18px 60px;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:12px}
+    .trust-item{display:flex;align-items:center;gap:10px;color:var(--blue-dark);font-weight:600;font-size:.9rem}
+    section{padding:100px 60px}
+    .section-tag{color:var(--blue);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:10px;display:block}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);letter-spacing:1px;color:var(--text);margin-bottom:16px}
+    .divider{width:50px;height:3px;background:var(--accent);margin:16px 0 36px}
+    .services{background:var(--light)}
+    .services-intro{max-width:520px;margin-bottom:60px}
+    .services-intro p{color:var(--muted);line-height:1.7}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .service-card{background:var(--white);padding:36px 28px;border-top:4px solid var(--blue);transition:transform .2s,box-shadow .2s,border-color .2s}
+    .service-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);border-color:var(--accent)}
+    .service-icon{font-size:2.4rem;margin-bottom:20px;display:block}
+    .service-card h3{font-size:1.15rem;font-weight:600;color:var(--text);margin-bottom:10px}
+    .service-card p{color:var(--muted);font-size:.88rem;line-height:1.7}
+    .service-tag{display:inline-block;margin-top:16px;background:var(--light);color:var(--blue);padding:4px 12px;font-size:.75rem;font-weight:600}
+    .why{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .why-img{position:relative}
+    .why-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+    .why-badge{position:absolute;bottom:-20px;right:-20px;background:var(--blue-dark);color:#fff;padding:24px 28px;text-align:center}
+    .why-badge .badge-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--accent);display:block}
+    .why-badge .badge-label{font-size:.8rem;color:rgba(255,255,255,.7)}
+    .why-list{list-style:none;margin-top:32px}
+    .why-list li{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #e8edf5}
+    .why-list li:last-child{border:none;margin-bottom:0}
+    .why-check{color:var(--accent);font-size:1.3rem;margin-top:2px}
+    .why-text h4{font-weight:600;color:var(--text);margin-bottom:4px}
+    .why-text p{color:var(--muted);font-size:.88rem;line-height:1.6}
+    .reviews{background:var(--blue-dark);text-align:center}
+    .reviews .section-tag{color:var(--accent)}
+    .reviews .section-title{color:#fff}
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+    .review-card{background:rgba(255,255,255,.05);padding:32px;text-align:left;border:1px solid rgba(255,255,255,.08)}
+    .stars{color:var(--accent);margin-bottom:16px;font-size:1.1rem}
+    .review-card p{color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.7;font-style:italic;margin-bottom:20px}
+    .reviewer{color:rgba(255,255,255,.5);font-size:.82rem}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:80px;background:var(--light)}
+    .contact-info p{color:var(--muted);line-height:1.8;margin-bottom:32px}
+    .contact-item{display:flex;gap:16px;margin-bottom:28px;align-items:flex-start}
+    .contact-icon{width:44px;height:44px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .contact-text h4{font-weight:600;color:var(--text);margin-bottom:4px}
+    .contact-text p{color:var(--muted);font-size:.9rem}
+    .contact-form{background:var(--white);padding:48px;box-shadow:0 4px 40px rgba(0,0,0,.06)}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:500;margin-bottom:8px}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;background:var(--light);border:1px solid #dde5ef;color:var(--text);font-size:.95rem;outline:none;font-family:'Inter',sans-serif;transition:border-color .2s}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .urgent-tag{background:#fff3cd;color:#856404;padding:10px 16px;font-size:.82rem;margin-bottom:20px;border-left:3px solid var(--accent)}
+    footer{background:#080f1c;color:#4a5568;display:flex;justify-content:space-between;align-items:center;padding:28px 60px;font-size:.83rem;flex-wrap:wrap;gap:12px}
+    .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:rgba(255,255,255,.5);letter-spacing:2px}
+    .footer-logo span{color:var(--accent)}
+    @media(max-width:900px){nav{padding:0 24px}section{padding:70px 24px}.hero{padding:90px 24px 60px}.hero-stats{gap:28px}.services-grid,.reviews-grid{grid-template-columns:1fr}.why,.contact{grid-template-columns:1fr;gap:40px}footer{padding:24px;flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Aqua<span>Fix</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+15550001234" class="nav-cta">Call Now</a>
+</nav>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Emergency Service Available 24/7</div>
+    <h1>Fast.<br/>Reliable.<br/><span>Fixed.</span></h1>
+    <p>Licensed plumbers serving the metro area. From burst pipes to full bathroom remodels - we show up on time and do the job right.</p>
+    <div class="hero-btns">
+      <a href="tel:+15550001234" class="btn-accent">(555) 000-1234</a>
+      <a href="#contact" class="btn-white">Get a Free Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">2,400+</span><span class="stat-label">Jobs Completed</span></div>
+      <div><span class="stat-num">12yr</span><span class="stat-label">In Business</span></div>
+      <div><span class="stat-num">4.9</span><span class="stat-label">Avg Rating</span></div>
+    </div>
+  </div>
+</section>
+<div class="trust-bar">
+  <div class="trust-item">Licensed and Insured</div>
+  <div class="trust-item">Same-Day Service</div>
+  <div class="trust-item">Satisfaction Guaranteed</div>
+  <div class="trust-item">Upfront Pricing</div>
+</div>
+<section class="services" id="services">
+  <div class="services-intro">
+    <span class="section-tag">What We Fix</span>
+    <h2 class="section-title">Full-Service Plumbing Solutions</h2>
+    <div class="divider"></div>
+    <p>From minor leaks to major installations, our licensed team handles it all.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">🔧</span><h3>Emergency Repairs</h3><p>Burst pipes, severe leaks, or no hot water? We dispatch within the hour, 24/7 including weekends.</p><span class="service-tag">Available Now</span></div>
+    <div class="service-card"><span class="service-icon">🚿</span><h3>Drain Cleaning</h3><p>Slow drains and blockages cleared fast with professional hydro-jetting and snake tools.</p><span class="service-tag">Most Popular</span></div>
+    <div class="service-card"><span class="service-icon">🔩</span><h3>Fixture Installation</h3><p>Faucets, sinks, toilets, showers, water heaters - installed correctly the first time.</p><span class="service-tag">Scheduled</span></div>
+    <div class="service-card"><span class="service-icon">🏗️</span><h3>Bathroom Remodel</h3><p>Full plumbing for bathroom renovations including rough-in, waterproofing, and fixture fitting.</p><span class="service-tag">Quote Required</span></div>
+    <div class="service-card"><span class="service-icon">🌡️</span><h3>Water Heater Service</h3><p>Repair, replace, or upgrade your water heater. Tankless specialists on staff.</p><span class="service-tag">Same Day</span></div>
+    <div class="service-card"><span class="service-icon">🔍</span><h3>Leak Detection</h3><p>Non-invasive camera inspections to find hidden leaks before they cause major damage.</p><span class="service-tag">Precision Tech</span></div>
+  </div>
+</section>
+<section class="why" id="why">
+  <div class="why-img">
+    <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=700&q=80" alt="Plumber at work"/>
+    <div class="why-badge"><span class="badge-num">12+</span><span class="badge-label">Years of Service</span></div>
+  </div>
+  <div>
+    <span class="section-tag">Why AquaFix</span>
+    <h2 class="section-title">We Do It Right the First Time</h2>
+    <div class="divider"></div>
+    <ul class="why-list">
+      <li><span class="why-check">✔</span><div class="why-text"><h4>Licensed and Fully Insured</h4><p>All work meets local building codes. You're protected if anything goes wrong.</p></div></li>
+      <li><span class="why-check">✔</span><div class="why-text"><h4>Transparent, Upfront Pricing</h4><p>No surprise invoices. You see the price before we start - and that's what you pay.</p></div></li>
+      <li><span class="why-check">✔</span><div class="why-text"><h4>On-Time, Every Time</h4><p>We respect your schedule. If we're late, we discount the job.</p></div></li>
+      <li><span class="why-check">✔</span><div class="why-text"><h4>1-Year Workmanship Warranty</h4><p>Every repair and installation is backed by our 12-month guarantee.</p></div></li>
+    </ul>
+  </div>
+</section>
+<section class="reviews" id="reviews">
+  <span class="section-tag">Customer Reviews</span>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Pipe burst on a Sunday morning. AquaFix was there in 45 minutes. Professional, fast, and the price was exactly what they quoted."</p><span class="reviewer">Robert M., Google Review</span></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"Used them for a full bathroom remodel. Communication was excellent, they cleaned up every day, and the quality of work is outstanding."</p><span class="reviewer">Sandra L., Yelp</span></div>
+    <div class="review-card"><div class="stars">★★★★★</div><p>"I've been using AquaFix for 5 years for all my rental properties. Reliable, affordable, and they always explain what they're doing."</p><span class="reviewer">Tom P., Property Manager</span></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <span class="section-tag">Get in Touch</span>
+    <h2 class="section-title">Request a Free Quote</h2>
+    <div class="divider"></div>
+    <p>Tell us what's going on and we'll get back to you within 30 minutes during business hours.</p>
+    <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-text"><h4>Call or Text</h4><p>(555) 000-1234 - Available 24/7 for emergencies</p></div></div>
+    <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-text"><h4>Service Area</h4><p>Downtown, Midtown, Eastside, Westfield, and surrounding neighborhoods</p></div></div>
+    <div class="contact-item"><div class="contact-icon">⏰</div><div class="contact-text"><h4>Business Hours</h4><p>Mon-Fri: 7am-7pm, Sat: 8am-5pm, Emergency: 24/7</p></div></div>
+  </div>
+  <div class="contact-form">
+    <div class="urgent-tag">Emergency? Skip the form - call (555) 000-1234 now.</div>
+    <form onsubmit="alert('Quote request sent! We will call you within 30 minutes.'); return false;">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="form-group"><label>Service Needed</label><select><option>Emergency Repair</option><option>Drain Cleaning</option><option>Fixture Installation</option><option>Bathroom Remodel</option><option>Water Heater</option><option>Leak Detection</option><option>Other</option></select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="(555) 000-0000"/></div>
+        <div class="form-group"><label>Best Time to Call</label><select><option>Morning (7am-12pm)</option><option>Afternoon (12pm-5pm)</option><option>Evening (5pm-7pm)</option><option>ASAP - Emergency</option></select></div>
+      </div>
+      <div class="form-group"><label>Describe the Issue</label><textarea rows="3" placeholder="e.g. Leaking pipe under the sink..."></textarea></div>
+      <button type="submit" class="btn-accent" style="width:100%;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.9rem;">Request Free Quote</button>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">Aqua<span>Fix</span> Plumbing</div>
+  <span>2026 AquaFix Plumbing. Licensed and Insured.</span>
+  <span>(555) 000-1234 - Emergency Service 24/7</span>
+</footer>
+</body>
+</html>
